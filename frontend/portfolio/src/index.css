@@ -1,16 +1,18 @@
-:root{
-    --bg:#0a0e14;
-    --surface:#10151c;
-    --surface-2:#141b24;
-    --border:#1c2530;
-    --border-soft:#161e28;
-    --text:#e8edf4;
-    --muted:#7c8aa0;
-    --muted-2:#4c5a6e;
-    --teal:#2dd9c4;
-    --violet:#8b7cf9;
-    --amber:#f5a545;
-    --amber-dim:#f5a54522;
-    --mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;
-    --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+@import "tailwindcss";
+
+@theme {
+    --color-bg:#0a0e14;
+    --color-surface:#10151c;
+    --color-surface-2:#141b24;
+    --color-border:#1c2530;
+    --color-border-soft:#161e28;
+    --color-text:#e8edf4;
+    --color-muted:#7c8aa0;
+    --color-muted-2:#4c5a6e;
+    --color-teal:#2dd9c4;
+    --color-violet:#8b7cf9;
+    --color-amber:#f5a545;
+    --color-amber-dim:#f5a54522;
+    --font-mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;
+    --font-sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
 }

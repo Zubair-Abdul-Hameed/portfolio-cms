@@ -5,7 +5,7 @@ const mongoose = require("mongoose")
 const User = require("../models/User.js")
 
 
-const createAdmin = async () => {
+const createAdmin = async() => {
     const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10)
     const admin = new User({
         username: process.env.ADMIN_USERNAME,
@@ -23,7 +23,7 @@ const createAdmin = async () => {
 }
 
 
-const runScript = async () => {
+const runScript = async() => {
     let execStatus;
     try {
         await connectDB()

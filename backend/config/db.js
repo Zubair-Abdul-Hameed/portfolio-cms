@@ -1,6 +1,6 @@
 const mongoose = require("mongoose")
 
-const connectDB = async () => {
+const connectDB = async() => {
     mongoose.connection.on("error", (err) => {
         console.error(`MongoDB runtime error: ${err.message}`)
     })
