@@ -70,12 +70,22 @@ function LoginForm({ onError }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setInProgress(true);
-    onError(false);
+    onError("");
     try {
       await loginUser(email, password);
       navigate("/")
     } catch (err) {
-      onError(true);
+      if (err.response){
+        onError(err.response.data?.message ?? "Something went wrong. Please try again.")
+      //This is what happens when browser is unable to connect to the server
+      //A dedicated inline error component will be made for this later during the polish phase
+      //When the browser is unable to connect to the server, it will be rendered
+      //There will be a btn in that component to retry
+      } else if(err.request) {
+        onError("Unable to connect to the server. Check your connection.")
+      } else {
+        onError("Something went wrong. Please try again.")
+      }
     } finally {
       setInProgress(false);
     }
@@ -125,8 +135,8 @@ function UserDisplay({ error }) {
         // admin console
       </div>
       {error && (
-        <div className="inline-block font-mono text-red-600 w-2/3 text-sm font-light text-center rounded-md border-2 border-red-600 p-1">
-          Invalid Credentials
+        <div className="inline-block font-mono text-danger w-2/3 text-sm font-light text-center rounded-md border-2 border-danger p-1">
+          {error}
         </div>
       )}
     </div>
@@ -134,7 +144,7 @@ function UserDisplay({ error }) {
 }
 
 function LoginCard() {
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
 
   return (
     <div className="w-full max-w-sm bg-surface border border-border rounded-2xl md:px-8.75 md:py-9.5 px-6 py-7.5 shadow-2xl">

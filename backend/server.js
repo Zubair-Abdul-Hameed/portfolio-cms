@@ -15,7 +15,7 @@ process.on("unhandledRejection", (err) => {
 // Does this work? Find out, also find out why we doing this?
 // process.on("unhandledRejection", (err) => {
 //   throw new AppError(err.message, 500)
-// });`
+// });` "me from the future, no it doesn't, Because the error is being thrown outside the normal Express request-handling flow."
 process.on("uncaughtException", (err) => {
   console.log("Uncaught Exception:", err);
   process.exit(1);

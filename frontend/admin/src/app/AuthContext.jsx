@@ -7,6 +7,8 @@ import { setToken, getToken, removeToken } from "../utils/tokenHelper.js";
 export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
+  // lazy initial state
+  // where a function is passed into the usestate as an argument, and the returned value is used as the state
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     const saved = getToken()
     return saved ? true : false

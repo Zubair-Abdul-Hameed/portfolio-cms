@@ -8,7 +8,8 @@ const errorMiddleware = (err, req, res, next) => {
   } else if (err.name === "CastError") {
     statusCode = 400;
     message = err.message;
-  } else if (err.statusCode) { //handles errors I throw myself
+  //handles errors I throw myself
+  } else if (err.statusCode) {
     statusCode = err.statusCode;
     message = err.message;
   }
