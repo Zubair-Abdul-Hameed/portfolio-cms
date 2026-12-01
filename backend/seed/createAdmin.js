@@ -6,6 +6,8 @@ const User = require("../models/User.js")
 
 
 const createAdmin = async() => {
+    // A problem with this code is that you hash the password before checking if user already exist.
+    // Next time confirm / perform neccessary checks before carrying out costly operation.
     const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10)
     const admin = new User({
         username: process.env.ADMIN_USERNAME,

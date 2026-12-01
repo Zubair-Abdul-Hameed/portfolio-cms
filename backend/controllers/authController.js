@@ -1,3 +1,5 @@
+// portfolio-cms\backend\controllers\authController.js
+
 const User = require("../models/User.js");
 const jwt = require("jsonwebtoken");
 const validator = require("validator");
@@ -19,8 +21,8 @@ const login = async (req, res) => {
   }
   const admin = await User.findOne({ email: email.trim() });
   // Use this when the code grows, cos when the code grows and nesting becomes deep,
-  // successful routes becomes harder to see at first
-  // glance, this style/pattern of writing code is called "early-return-style guard checks."
+  // successful routes becomes harder to see at first glance,
+  // this style/pattern of writing code is called "early-return-style guard checks."
   if (!admin) {
     throw new AppError("Invalid Credentials", 401);
   }
