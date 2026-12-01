@@ -1,3 +1,5 @@
+// portfolio-cms\backend\middleware\errorMiddleware.js
+
 const errorMiddleware = (err, req, res, next) => {
   console.error(err.stack);
   let statusCode = 500;
@@ -13,10 +15,7 @@ const errorMiddleware = (err, req, res, next) => {
     statusCode = err.statusCode;
     message = err.message;
   }
-  // else if(err.name === "TokenExpiredError" || err.name === "JsonWebTokenError" || err.name === "NotBeforeError") {
-  //   message = err.message
-  //   statusCode = 401
-  // }
+
   res.status(statusCode).json({ message: message });
 };
 

@@ -1,3 +1,5 @@
+// portfolio-cms\backend\server.js
+
 require("dotenv").config();
 
 const express = require("express");
@@ -6,6 +8,7 @@ const connectDB = require("./config/db.js");
 const errorMiddleware = require("./middleware/errorMiddleware.js");
 // const AppError = require("./utils/AppError.js")
 const authRouter = require("./routes/authRoutes.js");
+const aboutRouter = require("./routes/aboutRoutes.js");
 
 const app = express();
 
@@ -24,6 +27,7 @@ app.use(express.json());
 app.use(cors());
 
 app.use("/api/auth", authRouter);
+app.use("/api/about", aboutRouter);
 app.get("/", (req, res) => {
   res.send("CONNECTED!!");
 });
@@ -39,7 +43,7 @@ const startServer = async () => {
   await connectDB();
   const port = process.env.PORT || 5000;
   app.listen(port, () => {
-    console.log("connected to http://localhost:5000/");
+    console.log(`connected to http://localhost:${port}/`);
   });
 };
 
