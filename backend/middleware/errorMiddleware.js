@@ -15,13 +15,7 @@ const errorMiddleware = (err, req, res, next) => {
     statusCode = err.statusCode;
     message = err.message;
   }
-  //I believe I am not catching this errors once the below are commented,
-  //your else if (err.statusCode) prolly doesn't catch it because this is error caused by jwt not one you throw,
-  //so it has no err.statusCode.
-  // else if(err.name === "TokenExpiredError" || err.name === "JsonWebTokenError" || err.name === "NotBeforeError") {
-  //   message = err.message
-  //   statusCode = 401
-  // }
+
   res.status(statusCode).json({ message: message });
 };
 
