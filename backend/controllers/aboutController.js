@@ -32,7 +32,7 @@ const updateAbout = async (req, res) => {
 
   const about = await About.findOneAndUpdate({}, update, {
     upsert: true,
-    returnDocument: 'after',
+    returnDocument: "after",
     runValidators: true,
   });
 
